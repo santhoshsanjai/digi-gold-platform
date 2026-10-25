@@ -22,3 +22,13 @@ dist-server/
 
 # Uploaded images in local development
 apps/api/media/
+
+
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+media/
