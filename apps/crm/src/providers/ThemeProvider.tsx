@@ -5,13 +5,27 @@ import { errorStatus } from '@digigold/web-common/utils/errors.ts'
 import { ThemeContext, type Brand, type ThemeMode } from './themeContext.ts'
 
 const MODE_KEY = 'dg.crm.theme'
-const DARK_SURFACES = {
-  colorBgLayout: '#020617',
-  colorBgContainer: '#0f172a',
-  colorBgElevated: '#1e293b',
-  colorBorder: '#334155',
-  colorBorderSecondary: '#1e293b',
+
+const LIGHT_SURFACES = {
+  colorBgLayout: '#f7f4ed',
+  colorBgContainer: '#fffdf9',
+  colorBgElevated: '#ffffff',
+  colorBorder: '#e5dcc9',
+  colorBorderSecondary: '#efe8da',
+  colorText: '#1b1814',
+  colorTextSecondary: '#6c6356',
 }
+
+const DARK_SURFACES = {
+  colorBgLayout: '#0b0a08',
+  colorBgContainer: '#14120e',
+  colorBgElevated: '#1d1a14',
+  colorBorder: '#2c261c',
+  colorBorderSecondary: '#221d15',
+  colorText: '#f5efe4',
+  colorTextSecondary: '#a69c8b',
+}
+
 const SYSTEM_FONTS = new Set(['system-ui', 'sans-serif', 'serif', 'monospace'])
 
 function initialMode(): ThemeMode {
@@ -105,10 +119,35 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       token: {
         colorPrimary: brand.primaryColor,
         colorLink: brand.primaryColor,
-        borderRadius: 8,
+        borderRadius: 10,
+        borderRadiusLG: 14,
+        controlHeight: 38,
+        controlHeightLG: 44,
         fontFamily: `'${fontFamily}', system-ui, sans-serif`,
-        // In dark mode, match Ant Design surfaces to the Tailwind slate used elsewhere.
-        ...(mode === 'dark' ? DARK_SURFACES : {}),
+        ...(mode === 'dark' ? DARK_SURFACES : LIGHT_SURFACES),
+      },
+      components: {
+        Layout: {
+          siderBg: mode === 'dark' ? '#100e0b' : '#fcfaf4',
+          headerBg: mode === 'dark' ? '#14120e' : '#fffdf9',
+          bodyBg: mode === 'dark' ? '#0b0a08' : '#f7f4ed',
+        },
+        Table: {
+          headerBg: mode === 'dark' ? '#1a1712' : '#f4efe5',
+          rowHoverBg: mode === 'dark' ? '#1d1a14' : '#faf6ed',
+          borderColor: mode === 'dark' ? '#241f17' : '#efe8da',
+        },
+        Modal: {
+          contentBg: mode === 'dark' ? '#14120e' : '#fffdf9',
+          headerBg: mode === 'dark' ? '#14120e' : '#fffdf9',
+        },
+        Segmented: {
+          trackBg: mode === 'dark' ? '#1c1913' : '#efe9dc',
+          itemSelectedBg: mode === 'dark' ? '#2b251c' : '#fffdf9',
+        },
+        Button: {
+          fontWeight: 500,
+        },
       },
     }),
     [mode, brand.primaryColor, fontFamily],
@@ -117,30 +156,51 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   let body = children
   if (isLoading) {
     body = (
-      <div className="min-h-screen grid place-items-center">
-        <Spin size="large" />
+      <div className="min-h-screen grid place-items-center px-4">
+        <div className="flex flex-col items-center gap-4 text-center crm-stagger">
+          <div className="w-12 h-12 rounded-2xl border border-[var(--crm-border)] bg-[var(--crm-surface)] shadow-sm grid place-items-center">
+            <Spin size="default" />
+          </div>
+          <div>
+            <div className="font-display text-lg font-semibold text-[var(--crm-ink)]">
+              Preparing workspace
+            </div>
+            <div className="text-xs text-[var(--crm-muted)] mt-0.5">
+              Loading client branding and configuration
+            </div>
+          </div>
+        </div>
       </div>
     )
   } else if (error) {
-    body =
-      errorStatus(error) === 404 ? (
-        <Result
-          status="404"
-          title="This address is not set up"
-          subTitle="No jeweller is linked to this CRM address. Check the link you were given."
-        />
-      ) : (
-        <Result
-          status="warning"
-          title="Cannot reach the server"
-          subTitle="Check your connection and try again."
-          extra={
-            <button className="text-primary-600 font-medium" onClick={() => refetch()}>
-              Try again
-            </button>
-          }
-        />
-      )
+    body = (
+      <div className="min-h-screen grid place-items-center px-4 py-10">
+        <div className="w-full max-w-md rounded-2xl border border-[var(--crm-border)] bg-[var(--crm-surface)] p-6 shadow-md crm-stagger">
+          {errorStatus(error) === 404 ? (
+            <Result
+              status="404"
+              title="This address is not set up"
+              subTitle="No jeweller is linked to this CRM address. Check the link you were given."
+            />
+          ) : (
+            <Result
+              status="warning"
+              title="Cannot reach the server"
+              subTitle="Check your connection and try again."
+              extra={
+                <button
+                  type="button"
+                  className="px-4 py-2 rounded-lg bg-primary-500 text-white text-sm font-medium border-0 cursor-pointer hover:bg-primary-600 transition-colors"
+                  onClick={() => refetch()}
+                >
+                  Try again
+                </button>
+              }
+            />
+          )}
+        </div>
+      </div>
+    )
   }
 
   return (

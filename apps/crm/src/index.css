@@ -13,6 +13,7 @@
 @theme inline {
   --font-sans: var(--brand-font), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--brand-font), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 
   --color-primary-50: color-mix(in oklab, var(--brand-primary) 8%, white);
   --color-primary-100: color-mix(in oklab, var(--brand-primary) 16%, white);
@@ -33,6 +34,35 @@
   --brand-primary: #b8860b;
   --brand-secondary: #1f2937;
   --brand-font: 'Inter';
+
+  /* Warm alabaster & heritage bullion light palette */
+  --crm-bg: #f7f4ed;
+  --crm-surface: #fffdf9;
+  --crm-surface-elevated: #f2ece0;
+  --crm-sidebar-bg: #fcfaf4;
+  --crm-header-bg: rgba(255, 253, 249, 0.84);
+  --crm-border: #e5dcc9;
+  --crm-border-subtle: #efe8da;
+  --crm-ink: #1b1814;
+  --crm-muted: #6c6356;
+  --crm-shadow-card: 0 1px 2px rgba(27, 24, 20, 0.04), 0 8px 24px -12px rgba(92, 68, 22, 0.1);
+  --crm-shadow-elevated: 0 12px 36px -14px rgba(45, 34, 12, 0.16), 0 2px 6px rgba(27, 24, 20, 0.05);
+  --crm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  /* Deep obsidian & antique brass dark palette */
+  --crm-bg: #0b0a08;
+  --crm-surface: #14120e;
+  --crm-surface-elevated: #1d1a14;
+  --crm-sidebar-bg: #100e0b;
+  --crm-header-bg: rgba(20, 18, 14, 0.82);
+  --crm-border: #2c261c;
+  --crm-border-subtle: #221d15;
+  --crm-ink: #f5efe4;
+  --crm-muted: #a69c8b;
+  --crm-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -14px rgba(0, 0, 0, 0.65);
+  --crm-shadow-elevated: 0 18px 44px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.03);
 }
 
 body {
@@ -42,7 +72,9 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  background-color: var(--crm-bg);
+  color: var(--crm-ink);
+  transition: background-color 260ms var(--crm-ease), color 260ms var(--crm-ease);
 }
 
 h1,
@@ -53,6 +85,305 @@ h5,
 h6 {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+ * Motion & micro-interaction primitives
+ * ------------------------------------------------------------------------- */
+@keyframes crm-fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes crm-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes crm-hero-settle {
+  from {
+    transform: scale(1.065);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.crm-hero-settle {
+  animation: crm-hero-settle 16s var(--crm-ease) both;
+}
+
+@keyframes crm-pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.35;
+  }
+}
+
+.crm-page-enter {
+  animation: crm-fade-slide-up 340ms var(--crm-ease) both;
+}
+
+.crm-stagger {
+  animation: crm-fade-slide-up 420ms var(--crm-ease) both;
+}
+
+.crm-delay-1 {
+  animation-delay: 50ms;
+}
+.crm-delay-2 {
+  animation-delay: 100ms;
+}
+.crm-delay-3 {
+  animation-delay: 150ms;
+}
+.crm-delay-4 {
+  animation-delay: 200ms;
+}
+.crm-delay-5 {
+  animation-delay: 260ms;
+}
+
+/* Removed unused orb-drift utility */
+
+.crm-live-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #10b981;
+}
+
+.crm-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background-color: #10b981;
+  animation: crm-pulse-dot 2s ease-in-out infinite;
+}
+
+/* Subtle gold-leaf hairline & elevated surfaces for CRM cards */
+.crm-shell .bg-white,
+.crm-shell .dark\:bg-slate-900 {
+  transition:
+    background-color 240ms var(--crm-ease),
+    border-color 240ms var(--crm-ease),
+    box-shadow 240ms var(--crm-ease),
+    transform 240ms var(--crm-ease);
+}
+
+.crm-shell .rounded-xl.border {
+  background-color: var(--crm-surface);
+  border-color: var(--crm-border);
+  box-shadow: var(--crm-shadow-card);
+}
+
+.crm-shell .rounded-xl.border.hover\:shadow-md:hover {
+  box-shadow: var(--crm-shadow-elevated);
+  border-color: color-mix(in oklab, var(--brand-primary) 34%, var(--crm-border));
+  transform: translateY(-2px);
+}
+
+/* Make PageHeader headings classic serif display inside CRM */
+.crm-shell h1.text-2xl {
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  color: var(--crm-ink);
+}
+
+/* Table cards: prevent inner Ant Design table corners from clipping */
+.crm-shell .rounded-xl.border:has(.ant-table-wrapper) {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+ * Sidebar theme & smooth collapse/close transitions
+ * ------------------------------------------------------------------------- */
+.crm-sider.ant-layout-sider {
+  background: var(--crm-sidebar-bg) !important;
+  border-inline-end: 1px solid var(--crm-border) !important;
+  transition:
+    width 280ms var(--crm-ease),
+    min-width 280ms var(--crm-ease),
+    max-width 280ms var(--crm-ease),
+    flex 280ms var(--crm-ease),
+    background-color 260ms var(--crm-ease),
+    border-color 260ms var(--crm-ease) !important;
+}
+
+.crm-sider .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.crm-menu.ant-menu {
+  background: transparent !important;
+  border-inline-end: 0 !important;
+  padding: 6px 10px !important;
+}
+
+.crm-menu.ant-menu .ant-menu-item {
+  position: relative;
+  height: 42px;
+  line-height: 42px;
+  margin-block: 3px;
+  margin-inline: 0;
+  width: 100%;
+  border-radius: 10px;
+  color: var(--crm-muted);
+  font-weight: 500;
+  transition:
+    background-color 200ms var(--crm-ease),
+    color 200ms var(--crm-ease),
+    transform 200ms var(--crm-ease),
+    padding 240ms var(--crm-ease);
+}
+
+.crm-menu.ant-menu .ant-menu-item:hover:not(.ant-menu-item-selected) {
+  background-color: color-mix(in oklab, var(--brand-primary) 7%, transparent) !important;
+  color: var(--crm-ink) !important;
+  transform: translateX(3px);
+}
+
+.crm-menu.ant-menu .ant-menu-item-selected {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--brand-primary) 16%, transparent) 0%,
+    color-mix(in oklab, var(--brand-primary) 6%, transparent) 100%
+  ) !important;
+  color: color-mix(in oklab, var(--brand-primary) 78%, var(--crm-ink)) !important;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand-primary) 22%, transparent);
+}
+
+.crm-menu.ant-menu .ant-menu-item-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--brand-primary);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--brand-primary) 55%, transparent);
+}
+
+.crm-menu.ant-menu-inline-collapsed .ant-menu-item {
+  padding-inline: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crm-menu.ant-menu-inline-collapsed .ant-menu-item:hover:not(.ant-menu-item-selected) {
+  transform: scale(1.04);
+}
+
+.crm-menu.ant-menu-inline-collapsed .ant-menu-item-selected::before {
+  left: 2px;
+  top: 10px;
+  bottom: 10px;
+}
+
+/* Mobile drawer smooth open/close & backdrop blur */
+.crm-drawer .ant-drawer-mask {
+  backdrop-filter: blur(6px);
+  background: rgba(11, 10, 8, 0.52) !important;
+  transition: opacity 280ms var(--crm-ease) !important;
+}
+
+.crm-drawer .ant-drawer-content-wrapper {
+  transition: transform 300ms var(--crm-ease) !important;
+}
+
+.crm-drawer .ant-drawer-content {
+  background: var(--crm-sidebar-bg) !important;
+  border-inline-end: 1px solid var(--crm-border);
+}
+
+/* Auth showcase photo vignette & gold divider */
+
+.crm-gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--brand-primary) 55%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+/* Primary button subtle specular sheen */
+.ant-btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 180ms var(--crm-ease),
+    box-shadow 220ms var(--crm-ease),
+    background-color 200ms var(--crm-ease) !important;
+  box-shadow: 0 2px 8px -2px color-mix(in oklab, var(--brand-primary) 45%, transparent);
+}
+
+.ant-btn-primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -4px color-mix(in oklab, var(--brand-primary) 55%, transparent);
+}
+
+.ant-btn-primary:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Ant Design table & controls polish */
+.crm-shell .ant-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.crm-shell .ant-table-thead > tr > th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--crm-muted) !important;
+  background: color-mix(in oklab, var(--crm-surface-elevated) 68%, var(--crm-surface)) !important;
+  border-bottom: 1px solid var(--crm-border) !important;
+}
+
+.crm-shell .ant-table-tbody > tr > td {
+  border-bottom-color: var(--crm-border-subtle) !important;
+  transition: background-color 160ms ease;
+}
+
+.crm-shell .ant-table-tbody > tr:hover > td {
+  background: color-mix(in oklab, var(--brand-primary) 4.5%, var(--crm-surface)) !important;
 }
 
 /* Ant Design Compatibility Protection */
@@ -72,8 +403,47 @@ h6 {
   text-align: right;
 }
 
+/* Classic scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--crm-muted) 32%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--brand-primary) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crm-page-enter,
+  .crm-stagger,
+  .crm-hero-settle,
+  .crm-live-dot::after {
+    animation: none !important;
+  }
+
+  .crm-sider.ant-layout-sider,
+  .crm-menu.ant-menu .ant-menu-item,
+  .ant-btn-primary {
+    transition: none !important;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
   }
 }

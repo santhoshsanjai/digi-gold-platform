@@ -127,7 +127,7 @@ export default function RatesPage() {
         <>
           {!current.buying_open && (
             <Alert
-              className="mb-6"
+              className="mb-6 crm-stagger"
               type="warning"
               showIcon
               title="Customers cannot buy gold right now"
@@ -135,62 +135,83 @@ export default function RatesPage() {
             />
           )}
           <div className="grid gap-4 md:grid-cols-3 mb-6">
-            {PURITIES.map((p) => {
+            {PURITIES.map((p, idx) => {
               const rate = current.rates[p] as GoldRate | null | undefined
+              const isScheme = p === current.scheme_purity
               return (
-                <Card key={p}>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-slate-500 dark:text-slate-400">{p} per gram</span>
-                    {p === current.scheme_purity && <Badge>Scheme purity</Badge>}
-                  </div>
-                  <div className="text-3xl font-bold font-heading mt-2">
-                    {rate ? formatInr(rate.rate_per_gram) : 'Not set'}
-                  </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    {rate ? `Updated ${formatDateTime(rate.created_at)}` : 'No rate published yet'}
-                  </div>
-                </Card>
+                <div key={p} className={`crm-stagger crm-delay-${idx + 1}`}>
+                  <Card
+                    hoverable
+                    className={`h-full relative overflow-hidden ${isScheme ? 'border-primary-300/70! dark:border-primary-700/50!' : ''
+                      }`}
+                  >
+                    {isScheme && (
+                      <div
+                        aria-hidden
+                        className="absolute inset-x-0 top-0 h-[3px]"
+                        style={{
+                          background:
+                            'linear-gradient(90deg, transparent 0%, var(--brand-primary) 50%, transparent 100%)',
+                        }}
+                      />
+                    )}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs uppercase tracking-[0.16em] font-semibold text-[var(--crm-muted)]">
+                        {p} per gram
+                      </span>
+                      {isScheme && <Badge>Scheme purity</Badge>}
+                    </div>
+                    <div className="font-display text-4xl font-semibold tabular-nums mt-3 text-[var(--crm-ink)]">
+                      {rate ? formatInr(rate.rate_per_gram) : 'Not set'}
+                    </div>
+                    <div className="text-xs text-[var(--crm-muted)] mt-2">
+                      {rate ? `Updated ${formatDateTime(rate.created_at)}` : 'No rate published yet'}
+                    </div>
+                  </Card>
+                </div>
               )
             })}
             {can('rates:create') && (
-              <Card>
-                <Form<RateForm>
-                  form={form}
-                  layout="vertical"
-                  initialValues={{ purity: current.scheme_purity as Purity }}
-                  onFinish={(v) => submit(v)}
-                  requiredMark={false}
-                >
-                  <InputContainer
-                    type="radio"
-                    name="purity"
-                    label="Publish a new rate"
-                    isToggleButton
-                    options={PURITIES.map((p) => ({ label: p, value: p }))}
-                  />
-                  <InputContainer
-                    type="number"
-                    name="rate_per_gram"
-                    required
-                    label="Rate per gram"
-                    prefix="₹"
-                    min={1}
-                    precision={2}
-                    placeholder="e.g. 7250.00"
-                  />
-                  <Button type="primary" htmlType="submit" loading={publishing} block>
-                    Publish rate
-                  </Button>
-                </Form>
-              </Card>
+              <div className="crm-stagger crm-delay-3">
+                <Card className="h-full">
+                  <Form<RateForm>
+                    form={form}
+                    layout="vertical"
+                    initialValues={{ purity: current.scheme_purity as Purity }}
+                    onFinish={(v) => submit(v)}
+                    requiredMark={false}
+                  >
+                    <InputContainer
+                      type="radio"
+                      name="purity"
+                      label="Publish a new rate"
+                      isToggleButton
+                      options={PURITIES.map((p) => ({ label: p, value: p }))}
+                    />
+                    <InputContainer
+                      type="number"
+                      name="rate_per_gram"
+                      required
+                      label="Rate per gram"
+                      prefix="₹"
+                      min={1}
+                      precision={2}
+                      placeholder="e.g. 7250.00"
+                    />
+                    <Button type="primary" htmlType="submit" loading={publishing} block>
+                      Publish rate
+                    </Button>
+                  </Form>
+                </Card>
+              </div>
             )}
           </div>
         </>
       )}
 
-      <Card className="p-0!">
-        <div className="flex items-center justify-between p-4">
-          <h3 className="m-0 text-base font-semibold">History</h3>
+      <Card className="p-0! crm-stagger crm-delay-4">
+        <div className="flex items-center justify-between p-4 border-b border-[var(--crm-border-subtle)]">
+          <h3 className="m-0 text-base font-semibold text-[var(--crm-ink)]">Rate history</h3>
           <Segmented
             value={historyPurity}
             onChange={(v) => setHistoryPurity(v as Purity | 'all')}

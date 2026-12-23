@@ -1,4 +1,5 @@
 import { Alert, Button, Form } from 'antd'
+import { KeyRound } from 'lucide-react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import InputContainer from '@digigold/web-common/shared-components/InputContainer.tsx'
@@ -39,11 +40,19 @@ export default function FirstLoginPage() {
 
   return (
     <>
-      <h2 className="text-lg font-semibold mt-0 mb-1">Set your password</h2>
-      <p className="text-sm text-slate-500 dark:text-slate-400 mt-0 mb-4">
-        You signed in with a temporary password{state.email ? ` for ${state.email}` : ''}. Choose
-        a new one to continue.
-      </p>
+      <div className="mb-5">
+        <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-primary-600 dark:text-primary-400 mb-1.5">
+          <KeyRound size={12} />
+          <span>First Sign-In</span>
+        </div>
+        <h2 className="font-display text-3xl font-semibold mt-0 mb-1 text-[var(--crm-ink)]">
+          Set your password
+        </h2>
+        <p className="text-sm text-[var(--crm-muted)] m-0">
+          You signed in with a temporary password{state.email ? ` for ${state.email}` : ''}. Choose
+          a permanent one to continue.
+        </p>
+      </div>
       {error && <Alert type="error" title={error} showIcon className="mb-4" />}
       <Form layout="vertical" onFinish={onFinish} requiredMark={false}>
         <InputContainer
@@ -64,7 +73,7 @@ export default function FirstLoginPage() {
           rules={confirmPasswordRules()}
           autoComplete="new-password"
         />
-        <Button type="primary" htmlType="submit" block loading={isLoading} size="large">
+        <Button type="primary" htmlType="submit" block loading={isLoading} size="large" className="h-11! font-semibold!">
           Save and continue
         </Button>
       </Form>

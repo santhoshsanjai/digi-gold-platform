@@ -1,4 +1,5 @@
 import { Alert, Button, Form, Result } from 'antd'
+import { ShieldCheck } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useState } from 'react'
 import InputContainer from '@digigold/web-common/shared-components/InputContainer.tsx'
@@ -51,7 +52,15 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <h2 className="text-lg font-semibold mt-0 mb-4">Choose a new password</h2>
+      <div className="mb-5">
+        <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-primary-600 dark:text-primary-400 mb-1.5">
+          <ShieldCheck size={12} />
+          <span>New Credentials</span>
+        </div>
+        <h2 className="font-display text-3xl font-semibold mt-0 mb-1 text-[var(--crm-ink)]">
+          Choose a new password
+        </h2>
+      </div>
       {error && <Alert type="error" title={error} showIcon className="mb-4" />}
       <Form layout="vertical" onFinish={onFinish} requiredMark={false}>
         <InputContainer
@@ -72,7 +81,7 @@ export default function ResetPasswordPage() {
           rules={confirmPasswordRules()}
           autoComplete="new-password"
         />
-        <Button type="primary" htmlType="submit" block loading={isLoading} size="large">
+        <Button type="primary" htmlType="submit" block loading={isLoading} size="large" className="h-11! font-semibold!">
           Save password
         </Button>
       </Form>
