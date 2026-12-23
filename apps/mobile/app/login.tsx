@@ -1,46 +1,37 @@
 import { useState } from 'react'
 import { router } from 'expo-router'
-import { api, ApiError } from '../src/api/client'
+import { api } from '../src/api/client'
+import { authMessage } from '../src/auth/AuthProvider'
+import { mobileError } from '../src/auth/validation'
 import { TENANT_SLUG } from '../src/config'
-import { useTheme } from '../src/theme/ThemeProvider'
-import { Brand } from '../src/ui/Brand'
-import { Button, ErrorNote, Field, Screen, Text } from '../src/ui'
+import { Button, Field } from '../src/ui'
+import { AuthScreen } from '../src/ui/auth'
+import { useToast } from '../src/ui/toast'
 
+/** Sign-in by mobile number and a one-time code, for customers without a password. */
 export default function Login() {
-  const { name } = useTheme()
+  const toast = useToast()
   const [phone, setPhone] = useState('')
+  const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const valid = /^[6-9]\d{9}$/.test(phone)
+  const bad = mobileError(phone)
 
   const send = async () => {
-    setError(null)
+    setTried(true)
+    if (busy || bad) return
     setBusy(true)
     try {
       await api('/app/auth/otp', { method: 'POST', auth: false, body: { tenant: TENANT_SLUG, phone } })
       router.push({ pathname: '/verify', params: { phone } })
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Could not send the code. Try again.')
+      toast.error(authMessage(e, 'Could not send the code. Try again.'))
     } finally {
       setBusy(false)
     }
   }
 
   return (
-    <Screen
-      footer={
-        <>
-          <Button label="Send code" onPress={send} loading={busy} disabled={!valid} />
-          <Text size="small" tone="muted" style={{ textAlign: 'center' }}>
-            We will text a 6-digit code to this number.
-          </Text>
-        </>
-      }
-    >
-      <Brand />
-      <Text size="heading" style={{ marginTop: 16 }}>
-        Sign in to {name}
-      </Text>
+    <AuthScreen title="Sign in with mobile" subtitle="We'll send a one-time code by SMS, and by email if your account has one.">
       <Field
         label="Mobile number"
         prefix="+91"
@@ -51,11 +42,10 @@ export default function Login() {
         autoComplete="tel"
         autoFocus
         maxLength={10}
-        placeholder="98765 43210"
-        error={phone.length === 10 && !valid ? 'Enter a valid 10-digit mobile number' : null}
-        onSubmitEditing={valid ? send : undefined}
+        error={tried || phone.length === 10 ? bad : null}
+        onSubmitEditing={send}
       />
-      <ErrorNote message={error} />
-    </Screen>
+      <Button label="Send code" onPress={send} loading={busy} />
+    </AuthScreen>
   )
 }

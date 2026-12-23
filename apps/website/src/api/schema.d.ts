@@ -4,6 +4,65 @@
  */
 
 export interface paths {
+    "/api/v1/app/auth/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change Password
+         * @description Change (or, for customers who only used SMS codes, create) the password.
+         *
+         *     Every other device is signed out; this one gets a fresh session.
+         */
+        post: operations["change_password_api_v1_app_auth_change_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/auth/forgot-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Forgot Password
+         * @description Email a temporary password. Always answers 202, so it never reveals who has an account.
+         */
+        post: operations["forgot_password_api_v1_app_auth_forgot_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Login */
+        post: operations["login_api_v1_app_auth_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/app/auth/logout": {
         parameters: {
             query?: never;
@@ -49,6 +108,68 @@ export interface paths {
         put?: never;
         /** Refresh */
         post: operations["refresh_api_v1_app_auth_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register
+         * @description Create the account, or add email sign-in to the customer already known by this number.
+         *
+         *     The customer signs in afterwards with their email and password.
+         */
+        post: operations["register_api_v1_app_auth_register_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/auth/register/otp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request Registration Code
+         * @description Check the details, then text a code that confirms the mobile number.
+         */
+        post: operations["request_registration_code_api_v1_app_auth_register_otp_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/auth/set-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set Password
+         * @description Replace a temporary password. The customer then signs in with the new one.
+         */
+        post: operations["set_password_api_v1_app_auth_set_password_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -654,6 +775,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/crm/customers/{customer_id}/send-temp-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send Temp Password
+         * @description Email the customer a temporary password for the app, for when they cannot sign in.
+         *
+         *     It goes only to the email already on their account, never to one typed by staff, and
+         *     staff never see it. The customer must choose a new password after using it.
+         */
+        post: operations["send_temp_password_api_v1_crm_customers__customer_id__send_temp_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/crm/dashboard": {
         parameters: {
             query?: never;
@@ -1205,6 +1349,12 @@ export interface components {
              */
             font_family: string;
             /**
+             * Heading Font Family
+             * @description Empty means the main font
+             * @default
+             */
+            heading_font_family: string;
+            /**
              * Logo Url
              * @default
              */
@@ -1230,6 +1380,44 @@ export interface components {
              */
             support_phone: string;
         };
+        /**
+         * Card
+         * @description A picture with a title and a link: a category or a collection.
+         */
+        Card: {
+            /**
+             * Image Alt
+             * @default
+             */
+            image_alt: string;
+            /**
+             * Image Url
+             * @default
+             */
+            image_url: string;
+            /**
+             * Link Label
+             * @default
+             */
+            link_label: string;
+            /**
+             * Link Url
+             * @default
+             */
+            link_url: string;
+            /**
+             * Sample Image
+             * @default false
+             */
+            sample_image: boolean;
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+            /** Title */
+            title: string;
+        };
         /** CatalogueOut */
         CatalogueOut: {
             /** Actions */
@@ -1241,12 +1429,39 @@ export interface components {
             /** Modules */
             modules: string[];
         };
-        /** ChangePasswordIn */
-        ChangePasswordIn: {
-            /** Current Password */
-            current_password: string;
-            /** New Password */
-            new_password: string;
+        /**
+         * CategoriesSection
+         * @description Picture tiles in the order given, such as "Necklaces", "Bangles".
+         */
+        CategoriesSection: {
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
+            /**
+             * Heading
+             * @default
+             */
+            heading: string;
+            /**
+             * Id
+             * @description Stable key set by the editor
+             */
+            id: string;
+            /**
+             * Intro
+             * @default
+             */
+            intro: string;
+            /** Items */
+            items?: components["schemas"]["Card"][];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "categories";
         };
         /** CollectionDay */
         CollectionDay: {
@@ -1283,6 +1498,40 @@ export interface components {
             /** Total Payments */
             total_payments: number;
         };
+        /**
+         * CollectionsSection
+         * @description Larger editorial rows, picture beside text, for featured collections.
+         */
+        CollectionsSection: {
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
+            /**
+             * Heading
+             * @default
+             */
+            heading: string;
+            /**
+             * Id
+             * @description Stable key set by the editor
+             */
+            id: string;
+            /**
+             * Intro
+             * @default
+             */
+            intro: string;
+            /** Items */
+            items?: components["schemas"]["Card"][];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "collections";
+        };
         /** Contact */
         Contact: {
             /**
@@ -1297,9 +1546,16 @@ export interface components {
             email: string;
             /**
              * Hours
+             * @description One line per day range
              * @default
              */
             hours: string;
+            /**
+             * Map Embed Url
+             * @description A Google Maps embed link, shown as a map
+             * @default
+             */
+            map_embed_url: string;
             /**
              * Map Url
              * @default
@@ -1321,6 +1577,12 @@ export interface components {
          * @description Shows the contact details from the site settings, with an optional map.
          */
         ContactSection: {
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
             /**
              * Heading
              * @default
@@ -1354,6 +1616,12 @@ export interface components {
              * @default
              */
             button_url: string;
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
             /**
              * Heading
              * @default
@@ -1409,6 +1677,8 @@ export interface components {
             email: string;
             /** Gold Grams */
             gold_grams: string;
+            /** Has Password */
+            has_password: boolean;
             /**
              * Id
              * Format: uuid
@@ -1444,6 +1714,12 @@ export interface components {
             is_new_customer: boolean;
             /** Refresh Token */
             refresh_token: string;
+            /**
+             * Status
+             * @default ok
+             * @constant
+             */
+            status: "ok";
             /**
              * Token Type
              * @default bearer
@@ -1521,6 +1797,12 @@ export interface components {
         /** FaqSection */
         FaqSection: {
             /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
+            /**
              * Heading
              * @default
              */
@@ -1577,6 +1859,12 @@ export interface components {
         /** FeaturesSection */
         FeaturesSection: {
             /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
+            /**
              * Heading
              * @default
              */
@@ -1601,16 +1889,6 @@ export interface components {
             /** Password Change Token */
             password_change_token: string;
         };
-        /** ForgotIn */
-        ForgotIn: {
-            /**
-             * Email
-             * Format: email
-             */
-            email: string;
-            /** Tenant */
-            tenant?: string | null;
-        };
         /** GalleryImage */
         GalleryImage: {
             /**
@@ -1618,11 +1896,22 @@ export interface components {
              * @default
              */
             caption: string;
+            /**
+             * Sample
+             * @default false
+             */
+            sample: boolean;
             /** Url */
             url: string;
         };
         /** GallerySection */
         GallerySection: {
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
             /**
              * Heading
              * @default
@@ -1646,6 +1935,12 @@ export interface components {
          * @description Shows today's published rate, read live from the API.
          */
         GoldRateSection: {
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
             /**
              * Heading
              * @default
@@ -1675,6 +1970,16 @@ export interface components {
         /** HeroSection */
         HeroSection: {
             /**
+             * Cta2 Label
+             * @default
+             */
+            cta2_label: string;
+            /**
+             * Cta2 Url
+             * @default
+             */
+            cta2_url: string;
+            /**
              * Cta Label
              * @default
              */
@@ -1684,6 +1989,12 @@ export interface components {
              * @default
              */
             cta_url: string;
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
             /**
              * Heading
              * @default
@@ -1695,10 +2006,26 @@ export interface components {
              */
             id: string;
             /**
+             * Image Alt
+             * @default
+             */
+            image_alt: string;
+            /**
              * Image Url
              * @default
              */
             image_url: string;
+            /**
+             * Sample Image
+             * @default false
+             */
+            sample_image: boolean;
+            /**
+             * Size
+             * @default full
+             * @enum {string}
+             */
+            size: "full" | "compact";
             /**
              * Subheading
              * @default
@@ -1750,6 +2077,22 @@ export interface components {
              */
             body_html: string;
             /**
+             * Cta Label
+             * @default
+             */
+            cta_label: string;
+            /**
+             * Cta Url
+             * @default
+             */
+            cta_url: string;
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
+            /**
              * Heading
              * @default
              */
@@ -1759,6 +2102,11 @@ export interface components {
              * @description Stable key set by the editor
              */
             id: string;
+            /**
+             * Image Alt
+             * @default
+             */
+            image_alt: string;
             /**
              * Image Side
              * @default right
@@ -1770,6 +2118,11 @@ export interface components {
              * @default
              */
             image_url: string;
+            /**
+             * Sample Image
+             * @default false
+             */
+            sample_image: boolean;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -1816,21 +2169,6 @@ export interface components {
             lot_id: string | null;
             /** Note */
             note: string;
-        };
-        /** LoginIn */
-        LoginIn: {
-            /**
-             * Email
-             * Format: email
-             */
-            email: string;
-            /** Password */
-            password: string;
-            /**
-             * Tenant
-             * @description Client slug; omit for Platform Console admins
-             */
-            tenant?: string | null;
         };
         /** LotOut */
         LotOut: {
@@ -1955,7 +2293,7 @@ export interface components {
         /** PageContent */
         PageContent: {
             /** Sections */
-            sections?: (components["schemas"]["HeroSection"] | components["schemas"]["RichTextSection"] | components["schemas"]["ImageTextSection"] | components["schemas"]["FeaturesSection"] | components["schemas"]["StepsSection"] | components["schemas"]["GoldRateSection"] | components["schemas"]["FaqSection"] | components["schemas"]["GallerySection"] | components["schemas"]["CtaSection"] | components["schemas"]["ContactSection"])[];
+            sections?: (components["schemas"]["HeroSection"] | components["schemas"]["RichTextSection"] | components["schemas"]["ImageTextSection"] | components["schemas"]["FeaturesSection"] | components["schemas"]["StepsSection"] | components["schemas"]["CategoriesSection"] | components["schemas"]["CollectionsSection"] | components["schemas"]["GoldRateSection"] | components["schemas"]["FaqSection"] | components["schemas"]["GallerySection"] | components["schemas"]["CtaSection"] | components["schemas"]["ContactSection"])[];
         };
         /** PageCreate */
         PageCreate: {
@@ -2250,6 +2588,8 @@ export interface components {
         };
         /** ProfileIn */
         ProfileIn: {
+            /** Current Password */
+            current_password?: string | null;
             /** Email */
             email?: string | null;
             /** Name */
@@ -2440,6 +2780,40 @@ export interface components {
              */
             note: string;
         };
+        /** RegisterIn */
+        RegisterIn: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Name */
+            name: string;
+            /** Password */
+            password: string;
+            /** Phone */
+            phone: string;
+            /** Tenant */
+            tenant: string;
+        };
+        /** RegisterVerifyIn */
+        RegisterVerifyIn: {
+            /** Code */
+            code: string;
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Name */
+            name: string;
+            /** Password */
+            password: string;
+            /** Phone */
+            phone: string;
+            /** Tenant */
+            tenant: string;
+        };
         /** ResetIn */
         ResetIn: {
             /** New Password */
@@ -2454,6 +2828,12 @@ export interface components {
              * @default
              */
             body_html: string;
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
             /**
              * Heading
              * @default
@@ -2667,6 +3047,13 @@ export interface components {
             /** Types */
             types: string[];
         };
+        /** SetPasswordIn */
+        SetPasswordIn: {
+            /** New Password */
+            new_password: string;
+            /** Password Change Token */
+            password_change_token: string;
+        };
         /**
          * SlipOut
          * @description Everything the CRM prints on the redemption slip.
@@ -2709,6 +3096,12 @@ export interface components {
         };
         /** StepsSection */
         StepsSection: {
+            /**
+             * Eyebrow
+             * @description A short label above the heading
+             * @default
+             */
+            eyebrow: string;
             /**
              * Heading
              * @default
@@ -2768,6 +3161,11 @@ export interface components {
             name?: string | null;
             /** Phone */
             phone?: string | null;
+        };
+        /** TempPasswordOut */
+        TempPasswordOut: {
+            /** Sent To */
+            sent_to: string;
         };
         /** TenantCreate */
         TenantCreate: {
@@ -2933,6 +3331,17 @@ export interface components {
          * @description Site-wide content: shown on every page, applied as soon as it is saved.
          */
         WebsiteSettings: {
+            /**
+             * Announcement
+             * @description A one-line message above the menu
+             * @default
+             */
+            announcement: string;
+            /**
+             * Announcement Url
+             * @default
+             */
+            announcement_url: string;
             app_links?: components["schemas"]["AppLinks"];
             contact?: components["schemas"]["Contact"];
             /**
@@ -2941,10 +3350,23 @@ export interface components {
              */
             footer_text: string;
             /**
+             * Local Business
+             * @description Describe the business to search engines using the details above
+             * @default
+             * @enum {string}
+             */
+            local_business: "" | "JewelryStore" | "Store";
+            /**
              * Seo Description
              * @default
              */
             seo_description: string;
+            /**
+             * Share Image Url
+             * @description Shown when a page is shared on social media
+             * @default
+             */
+            share_image_url: string;
             /**
              * Site Title
              * @default
@@ -2957,6 +3379,35 @@ export interface components {
              */
             tagline: string;
         };
+        /** ChangePasswordIn */
+        app__api__app_auth__ChangePasswordIn: {
+            /** Current Password */
+            current_password?: string | null;
+            /** New Password */
+            new_password: string;
+        };
+        /** ForgotIn */
+        app__api__app_auth__ForgotIn: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Tenant */
+            tenant: string;
+        };
+        /** LoginIn */
+        app__api__app_auth__LoginIn: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Password */
+            password: string;
+            /** Tenant */
+            tenant: string;
+        };
         /** MeOut */
         app__api__app_gold__MeOut: {
             /** Can Redeem */
@@ -2965,11 +3416,18 @@ export interface components {
             email: string;
             /** Gold Grams */
             gold_grams: string;
+            /** Has Password */
+            has_password: boolean;
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            /**
+             * Member Since
+             * Format: date-time
+             */
+            member_since: string;
             /** Name */
             name: string;
             /** Next Expiry At */
@@ -3007,6 +3465,38 @@ export interface components {
             test_payments: boolean;
             /** Updated At */
             updated_at: string | null;
+        };
+        /** ChangePasswordIn */
+        app__api__auth__ChangePasswordIn: {
+            /** Current Password */
+            current_password: string;
+            /** New Password */
+            new_password: string;
+        };
+        /** ForgotIn */
+        app__api__auth__ForgotIn: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Tenant */
+            tenant?: string | null;
+        };
+        /** LoginIn */
+        app__api__auth__LoginIn: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Password */
+            password: string;
+            /**
+             * Tenant
+             * @description Client slug; omit for Platform Console admins
+             */
+            tenant?: string | null;
         };
         /** MeOut */
         app__api__auth__MeOut: {
@@ -3060,6 +3550,126 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    change_password_api_v1_app_auth_change_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__api__app_auth__ChangePasswordIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerTokensOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    forgot_password_api_v1_app_auth_forgot_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__api__app_auth__ForgotIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    login_api_v1_app_auth_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__api__app_auth__LoginIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerTokensOut"] | components["schemas"]["PasswordChangeRequiredOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Locked */
+            423: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     logout_api_v1_app_auth_logout_post: {
         parameters: {
             query?: never;
@@ -3145,6 +3755,103 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CustomerTokensOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    register_api_v1_app_auth_register_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterVerifyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_registration_code_api_v1_app_auth_register_otp_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_password_api_v1_app_auth_set_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPasswordIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -3483,7 +4190,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ChangePasswordIn"];
+                "application/json": components["schemas"]["app__api__auth__ChangePasswordIn"];
             };
         };
         responses: {
@@ -3547,7 +4254,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ForgotIn"];
+                "application/json": components["schemas"]["app__api__auth__ForgotIn"];
             };
         };
         responses: {
@@ -3580,7 +4287,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["LoginIn"];
+                "application/json": components["schemas"]["app__api__auth__LoginIn"];
             };
         };
         responses: {
@@ -4442,6 +5149,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CustomerDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_temp_password_api_v1_crm_customers__customer_id__send_temp_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TempPasswordOut"];
                 };
             };
             /** @description Validation Error */

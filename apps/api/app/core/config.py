@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _DEFAULT_JWT_SECRET = "change-me-in-production-at-least-32-bytes"
@@ -28,14 +28,17 @@ class Settings(BaseSettings):
     max_failed_logins: int = 5
     lockout_minutes: int = 15
 
-    # Email: "console" logs messages (dev and tests); "smtp" sends them (Mailpit, Amazon SES).
-    email_backend: Literal["console", "smtp"] = "console"
+    # Email: "console" logs messages (dev and tests); "smtp" sends them (Mailpit, Amazon SES);
+    # "brevo" sends over Brevo's HTTPS API, for hosts that block SMTP ports (Render free plan).
+    email_backend: Literal["console", "smtp", "brevo"] = "console"
     smtp_host: str = "localhost"
     smtp_port: int = 1025
     smtp_username: str = ""
     smtp_password: str = ""
     smtp_use_tls: bool = False
     email_from: str = "no-reply@digigold.local"
+    email_from_name: str = "Digi Gold"
+    brevo_api_key: str = ""
 
     # Base URLs used in emails (password reset links).
     crm_base_url: str = "http://localhost:5173"
@@ -48,6 +51,8 @@ class Settings(BaseSettings):
     otp_max_attempts: int = 5
     otp_resend_seconds: int = 30
     otp_max_per_hour: int = 5
+    # Temporary password emailed by "forgot password" in the app.
+    customer_temp_password_minutes: int = 30
     # "console" keeps SMS in memory and logs them; a real SMS provider is added later.
     sms_backend: Literal["console"] = "console"
 
@@ -71,6 +76,15 @@ class Settings(BaseSettings):
         "http://localhost:8081",  # mobile app in the browser preview
     ]
     config_cache_seconds: int = 300
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_asyncpg(cls, url: str) -> str:
+        # Hosts such as Render hand out plain postgres:// URLs; the API needs the asyncpg driver.
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+asyncpg://" + url[len(prefix) :]
+        return url
 
     @model_validator(mode="after")
     def _production_needs_real_secrets(self):

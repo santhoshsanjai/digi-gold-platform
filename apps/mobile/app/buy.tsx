@@ -6,6 +6,8 @@ import { useCreateOrder, useMe, useRate } from '../src/api/hooks'
 import { formatGrams, formatInr, formatInrWhole } from '../src/format'
 import { useTheme } from '../src/theme/ThemeProvider'
 import { Button, Card, ErrorNote, Field, Screen, Spinner, Text } from '../src/ui'
+import { IconBadge } from '../src/ui/Icon'
+import { useToast } from '../src/ui/toast'
 
 const QUICK = [500, 1000, 2000, 5000]
 
@@ -15,7 +17,7 @@ export default function Buy() {
   const me = useMe()
   const create = useCreateOrder()
   const [text, setText] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const toast = useToast()
 
   if (rate.isPending) {
     return (
@@ -45,16 +47,15 @@ export default function Buy() {
   const canBuy = r.buying_open && amount >= min && amount <= max
 
   const submit = async () => {
-    setError(null)
     try {
       const order = await create.mutateAsync(amount)
       router.replace({ pathname: '/checkout', params: { orderId: order.id } })
     } catch (e) {
       if (e instanceof ApiError && e.code === 'pan_required') {
         router.push('/pan')
-        setError('Add your PAN to continue buying, then come back and try again.')
+        toast.info('Add your PAN to continue buying, then come back and try again.')
       } else {
-        setError(e instanceof ApiError ? e.message : 'Could not start the payment. Try again.')
+        toast.error(e instanceof ApiError ? e.message : 'Could not start the payment. Try again.')
       }
     }
   }
@@ -72,10 +73,15 @@ export default function Buy() {
       }
     >
       <Card>
-        <Text tone="muted" size="small">
-          Today&apos;s {r.purity} rate
-        </Text>
-        <Text size="title">{r.rate_per_gram ? `${formatInr(r.rate_per_gram)} / g` : 'Not published'}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <IconBadge name="trend" />
+          <View style={{ flex: 1 }}>
+            <Text tone="muted" size="small">
+              Today&apos;s {r.purity} rate
+            </Text>
+            <Text size="heading">{r.rate_per_gram ? `${formatInr(r.rate_per_gram)} / g` : 'Not published'}</Text>
+          </View>
+        </View>
         {!r.buying_open && <Text tone="warning">{r.reason}</Text>}
       </Card>
 
@@ -113,16 +119,20 @@ export default function Buy() {
 
       {estimate !== null && !outOfRange && (
         <Card tone="success">
-          <Text tone="muted" size="small">
-            You will get about
-          </Text>
-          <Text size="title">{formatGrams(estimate)}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <IconBadge name="coins" tint="success" />
+            <View>
+              <Text tone="muted" size="small">
+                You will get about
+              </Text>
+              <Text size="title">{formatGrams(estimate)}</Text>
+            </View>
+          </View>
           <Text size="small" tone="muted">
             The exact grams are confirmed when you pay, at the rate held for you.
           </Text>
         </Card>
       )}
-      <ErrorNote message={error} />
     </Screen>
   )
 }
