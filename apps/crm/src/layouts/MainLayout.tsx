@@ -95,16 +95,14 @@ export const MainLayout: React.FC = () => {
       <div className="flex flex-col h-full">
         {/* Sidebar Brand Header */}
         <div
-          className={`h-16 flex items-center border-b border-[var(--crm-border-subtle)] shrink-0 transition-all duration-300 ${
-            isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
-          }`}
+          className={`h-16 flex items-center border-b border-[var(--crm-border-subtle)] shrink-0 transition-all duration-300 ${isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
+            }`}
         >
           <div className="flex items-center gap-3 min-w-0">
             <BrandMark size={34} />
             <div
-              className={`min-w-0 overflow-hidden transition-all duration-300 ${
-                isCollapsed ? 'max-w-0 opacity-0 -translate-x-2' : 'max-w-[148px] opacity-100 translate-x-0'
-              }`}
+              className={`min-w-0 overflow-hidden transition-all duration-300 ${isCollapsed ? 'max-w-0 opacity-0 -translate-x-2' : 'max-w-[148px] opacity-100 translate-x-0'
+                }`}
             >
               <div className="font-display font-semibold text-[1.08rem] leading-tight truncate text-[var(--crm-ink)]">
                 {brand.name}
@@ -142,9 +140,8 @@ export const MainLayout: React.FC = () => {
 
         {/* Navigation Section Label */}
         <div
-          className={`px-4 overflow-hidden transition-all duration-200 ${
-            isCollapsed ? 'h-2 opacity-0' : 'pt-4 pb-1 opacity-100'
-          }`}
+          className={`px-4 overflow-hidden transition-all duration-200 ${isCollapsed ? 'h-2 opacity-0' : 'pt-4 pb-1 opacity-100'
+            }`}
         >
           <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[var(--crm-muted)]">
             Operations
@@ -261,11 +258,11 @@ export const MainLayout: React.FC = () => {
               {activeItem && (
                 <span className="hidden sm:inline-flex items-center gap-2 text-xs font-medium text-[var(--crm-muted)]">
                   {!isDesktop && <span className="opacity-40">/</span>}
-                  <span className="uppercase tracking-[0.16em] text-[10px] font-semibold text-primary-600 dark:text-primary-400">
+                  {/* <span className="uppercase tracking-[0.16em] text-[10px] font-semibold text-primary-600 dark:text-primary-400">
                     {brand.name}
-                  </span>
-                  <span className="opacity-40">·</span>
-                  <span className="text-[var(--crm-ink)] font-medium">{activeItem.label}</span>
+                  </span> */}
+                  {/* <span className="opacity-40">·</span> */}
+                  <span className="text-[var(--crm-ink)] text-[16px]">{activeItem.label}</span>
                 </span>
               )}
             </div>
