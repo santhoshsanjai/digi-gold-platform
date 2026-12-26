@@ -23,7 +23,7 @@ export default function History() {
   const entries = q.data?.pages.flatMap((p) => p.items) ?? []
 
   return (
-    <Screen refresh={<RefreshControl refreshing={q.isRefetching && !q.isFetchingNextPage} onRefresh={() => q.refetch()} />}>
+    <Screen refresh={<RefreshControl refreshing={q.isRefetching && !q.isFetchingNextPage} onRefresh={async () => { await q.refetch() }} />}>
       <Text size="title">History</Text>
       {q.isPending ? (
         <Spinner />

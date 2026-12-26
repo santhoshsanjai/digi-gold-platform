@@ -6,7 +6,7 @@
  * bottom padding the height of the keyboard, and a field that would end up underneath it is
  * scrolled into view when it gains focus.
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react'
 import {
   Keyboard,
   Platform,
@@ -37,7 +37,8 @@ export function useKeyboardHeight(): number {
   return height
 }
 
-type Reveal = (target: View | null) => void
+type ViewRef = ComponentRef<typeof View>
+type Reveal = (target: ViewRef | null) => void
 const RevealContext = createContext<Reveal>(() => {})
 
 /** Fields call this on focus with their outer view. */
@@ -61,13 +62,13 @@ export function KeyboardScroll({
   padForKeyboard?: boolean
   children: ReactNode
 }) {
-  const scroll = useRef<ScrollView>(null)
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null)
   const offset = useRef(0)
-  const pending = useRef<View | null>(null)
+  const pending = useRef<ViewRef | null>(null)
   const { height: windowHeight } = useWindowDimensions()
 
   const revealNow = useCallback(
-    (target: View, hidden: number) => {
+    (target: ViewRef, hidden: number) => {
       target.measureInWindow((_x, y, _w, h) => {
         const visibleBottom = windowHeight - hidden - covered - GAP
         const visibleTop = GAP * 2

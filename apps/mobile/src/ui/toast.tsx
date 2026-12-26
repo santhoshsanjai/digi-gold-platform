@@ -110,7 +110,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { position: 'absolute', left: 16, right: 16, alignItems: 'center' },
+  wrap: { position: 'absolute', left: 16, right: 16, alignItems: 'center', zIndex: 9998, elevation: 20 },
   card: {
     width: '100%',
     maxWidth: 480,

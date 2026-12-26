@@ -6,6 +6,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider, useAuth } from '../src/auth/AuthProvider'
 import { ThemeProvider, useTheme } from '../src/theme/ThemeProvider'
+import { ApiConsole } from '../src/ui/ApiConsole'
 import { gold, GoldBackdrop } from '../src/ui/gold'
 import { ToastProvider, useToast } from '../src/ui/toast'
 
@@ -24,6 +25,7 @@ export default function RootLayout() {
           </ToastProvider>
         </ThemeProvider>
       </QueryClientProvider>
+      <ApiConsole />
     </SafeAreaProvider>
   )
 }

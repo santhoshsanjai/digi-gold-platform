@@ -17,7 +17,7 @@ export default function Gold() {
   const me = useMe()
 
   return (
-    <Screen refresh={<RefreshControl refreshing={lots.isRefetching} onRefresh={() => Promise.all([lots.refetch(), me.refetch()])} />}>
+    <Screen refresh={<RefreshControl refreshing={lots.isRefetching} onRefresh={async () => { await Promise.all([lots.refetch(), me.refetch()]) }} />}>
       <Text size="title">My gold</Text>
 
       {me.data && (

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ComponentRef } from 'react'
 import { View, type TextInput } from 'react-native'
 import { Redirect, router } from 'expo-router'
 import { authMessage, useAuth } from '../src/auth/AuthProvider'
@@ -17,7 +17,7 @@ export default function SignUpVerify() {
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
   const [wait, setWait] = useState(RESEND_SECONDS)
-  const input = useRef<TextInput>(null)
+  const input = useRef<ComponentRef<typeof TextInput>>(null)
 
   useEffect(() => {
     if (wait <= 0) return

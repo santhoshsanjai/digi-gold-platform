@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ComponentRef } from 'react'
 import { View, type TextInput } from 'react-native'
 import { router } from 'expo-router'
 import { authMessage, useAuth } from '../src/auth/AuthProvider'
@@ -16,7 +16,7 @@ export default function SignIn() {
   const [password, setPassword] = useState('')
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
-  const passwordRef = useRef<TextInput>(null)
+  const passwordRef = useRef<ComponentRef<typeof TextInput>>(null)
 
   const emailBad = emailError(email)
   const passwordBad = password ? null : 'Enter your password'

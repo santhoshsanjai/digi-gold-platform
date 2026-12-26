@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState, type ReactNode } from 'react'
+import { forwardRef, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react'
 import {
   ActivityIndicator,
   Animated,
@@ -174,14 +174,14 @@ interface FieldProps extends TextInputProps {
   password?: boolean
 }
 
-export const Field = forwardRef<TextInput, FieldProps>(function Field(
+export const Field = forwardRef<ComponentRef<typeof TextInput>, FieldProps>(function Field(
   { label, error, hint, prefix, password, style, onFocus, onBlur, ...rest },
   ref,
 ) {
   const { colors } = useTheme()
   const [hidden, setHidden] = useState(true)
   const [focused, setFocused] = useState(false)
-  const box = useRef<View>(null)
+  const box = useRef<ComponentRef<typeof View>>(null)
   const reveal = useRevealOnFocus()
   return (
     <View ref={box} collapsable={false} style={{ gap: 6 }}>

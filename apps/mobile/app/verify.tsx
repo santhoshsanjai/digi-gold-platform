@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ComponentRef } from 'react'
 import { View, type TextInput } from 'react-native'
 import { useLocalSearchParams } from 'expo-router'
 import { api } from '../src/api/client'
@@ -18,7 +18,7 @@ export default function Verify() {
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [wait, setWait] = useState(RESEND_SECONDS)
-  const input = useRef<TextInput>(null)
+  const input = useRef<ComponentRef<typeof TextInput>>(null)
 
   useEffect(() => {
     if (wait <= 0) return

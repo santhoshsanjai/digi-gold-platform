@@ -1,0 +1,18 @@
+{
+    "expo": {
+        "name": "Digi Gold",
+        "slug": "digi-gold",
+        "version": "1.0.0",
+        "owner": "nexora-technologies-ofzl",
+        "orientation": "portrait",
+        "android": {
+            "package": "com.nexora.digigold",
+            "versionCode": 1
+        },
+        "extra": {
+            "eas": {
+                "projectId": "260da36e-a99a-48cd-887c-acdc6ead4411"
+            }
+        }
+    }
+}

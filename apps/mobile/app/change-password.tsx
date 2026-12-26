@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ComponentRef } from 'react'
 import { BackHandler, View, type TextInput } from 'react-native'
 import { authMessage, useAuth } from '../src/auth/AuthProvider'
 import { confirmError, passwordError } from '../src/auth/validation'
@@ -19,7 +19,7 @@ export default function ChangePassword() {
   const [confirm, setConfirm] = useState('')
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
-  const confirmRef = useRef<TextInput>(null)
+  const confirmRef = useRef<ComponentRef<typeof TextInput>>(null)
 
   const leave = () =>
     confirmAction(

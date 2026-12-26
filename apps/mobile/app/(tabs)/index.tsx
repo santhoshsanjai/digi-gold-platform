@@ -13,7 +13,9 @@ export default function Home() {
   const me = useMe()
   const rate = useRate()
   const lots = useLots('open')
-  const refetch = () => Promise.all([me.refetch(), rate.refetch(), lots.refetch()])
+  const refetch = async () => {
+    await Promise.all([me.refetch(), rate.refetch(), lots.refetch()])
+  }
 
   if (me.isPending || rate.isPending) {
     return (

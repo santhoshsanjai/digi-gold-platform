@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ComponentRef } from 'react'
 import { View, type TextInput } from 'react-native'
 import { router } from 'expo-router'
+import { ApiError } from '../src/api/client'
 import { authMessage, useAuth } from '../src/auth/AuthProvider'
 import { confirmError, emailError, mobileError, nameError, passwordError } from '../src/auth/validation'
 import { Button, Field } from '../src/ui'
@@ -12,12 +13,13 @@ export default function SignUp() {
   const toast = useToast()
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirm: '' })
   const [touched, setTouched] = useState<Record<string, boolean>>({})
+  const [serverErrors, setServerErrors] = useState<Partial<Record<keyof typeof form, string>>>({})
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
-  const emailRef = useRef<TextInput>(null)
-  const phoneRef = useRef<TextInput>(null)
-  const passwordRef = useRef<TextInput>(null)
-  const confirmRef = useRef<TextInput>(null)
+  const emailRef = useRef<ComponentRef<typeof TextInput>>(null)
+  const phoneRef = useRef<ComponentRef<typeof TextInput>>(null)
+  const passwordRef = useRef<ComponentRef<typeof TextInput>>(null)
+  const confirmRef = useRef<ComponentRef<typeof TextInput>>(null)
 
   const errors = {
     name: nameError(form.name),
@@ -26,19 +28,25 @@ export default function SignUp() {
     password: passwordError(form.password),
     confirm: confirmError(form.password, form.confirm),
   }
-  const show = (k: keyof typeof errors) => (tried || touched[k] ? errors[k] : null)
-  const set = (k: keyof typeof form) => (v: string) =>
+  const show = (k: keyof typeof errors) => serverErrors[k] ?? (tried || touched[k] ? errors[k] : null)
+  const set = (k: keyof typeof form) => (v: string) => {
     setForm((f) => ({ ...f, [k]: k === 'phone' ? v.replace(/\D/g, '').slice(0, 10) : v }))
+    setServerErrors((s) => (s[k] ? { ...s, [k]: undefined } : s))
+  }
   const blur = (k: string) => () => setTouched((t) => ({ ...t, [k]: true }))
 
   const submit = async () => {
     setTried(true)
+    setServerErrors({})
     if (busy || Object.values(errors).some(Boolean)) return
     setBusy(true)
     try {
       await startRegistration({ name: form.name, email: form.email, phone: form.phone, password: form.password })
       router.push('/sign-up-verify')
     } catch (e) {
+      if (e instanceof ApiError && e.fieldErrors) {
+        setServerErrors(e.fieldErrors as Partial<Record<keyof typeof form, string>>)
+      }
       toast.error(authMessage(e, 'Could not create your account. Try again.'))
     } finally {
       setBusy(false)
